@@ -1,0 +1,13 @@
+generator client {
+  provider = "prisma-client-js"
+  // Force native engine to avoid adapter/Accelerate requirement
+  engineType = "binary"
+}
+
+model Task {
+  id         Int      @id @default(autoincrement())
+  titulo     String
+  descricao  String?
+  concluida  Boolean  @default(false)
+  criadaEm   DateTime  @default(now())
+}
